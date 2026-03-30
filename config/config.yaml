@@ -1,0 +1,102 @@
+# 需求监控系统配置文件
+
+# 数据采集配置
+collectors:
+  reddit:
+    enabled: true
+    client_id: "YOUR_REDDIT_CLIENT_ID"      # 在 https://www.reddit.com/prefs/apps 创建
+    client_secret: "YOUR_REDDIT_CLIENT_SECRET"
+    user_agent: "demand_monitor/1.0"
+    subreddits:
+      - ArtificialIntelligence
+      - SaaS
+      - entrepreneur
+      - smallbusiness
+      - productivity
+    search_queries:
+      - "I wish there was"
+      - "frustrated with"
+      - "why isn't there"
+      - "hate using"
+      - "tired of"
+    rate_limit: 60  # 每分钟请求数上限
+
+  hackernews:
+    enabled: true
+    max_stories: 100  # 每次抓取故事数
+    min_score: 10     # 最低分数阈值
+
+  rss:
+    enabled: true
+    feeds:
+      - url: "https://www.producthunt.com/feed"
+        name: "Product Hunt"
+      - url: "https://www.indiehackers.com/feed"
+        name: "Indie Hackers"
+    check_interval: 3600  # 秒
+
+  gmail_alerts:
+    enabled: false  # 需要配置 Gmail IMAP
+    email: "your@gmail.com"
+    app_password: "YOUR_APP_PASSWORD"  # Gmail 应用专用密码
+    folder: "INBOX"
+    search_query: "from:google-alerts"
+
+# 数据处理配置
+processors:
+  dedup:
+    similarity_threshold: 0.85  # 相似度阈值，高于此值视为重复
+    time_window: 86400  # 去重时间窗口（秒）
+  
+  classifier:
+    categories:
+      - AI 写作
+      - AI 图像
+      - AI 视频
+      - AI 语音
+      - 生产力工具
+      - SaaS
+      - 营销工具
+      - 数据分析
+      - 其他
+  
+  scorer:
+    weights:
+      engagement: 0.3    # 互动数（点赞/评论）
+      pain_level: 0.3    # 痛点强度（关键词匹配）
+      payment_intent: 0.4  # 付费意愿
+
+# 存储配置
+storage:
+  database: "signals.db"
+  backup_enabled: true
+  backup_interval: 86400  # 每日备份
+
+# 通知配置
+notifiers:
+  dingtalk:
+    enabled: false
+    webhook: "YOUR_DINGTALK_WEBHOOK"
+    notify_threshold: 80  # 信号强度超过此值才通知
+  
+  email:
+    enabled: false
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender: "your@gmail.com"
+    recipients:
+      - "your@email.com"
+    daily_report_time: "09:00"  # 日报发送时间
+
+# API 服务配置
+api:
+  enabled: true
+  host: "127.0.0.1"
+  port: 8000
+
+# 日志配置
+logging:
+  level: "INFO"
+  file: "logs/demand_monitor.log"
+  max_size: 10485760  # 10MB
+  backup_count: 5

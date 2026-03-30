@@ -1,0 +1,116 @@
+# 搜索关键词配置
+# 用于识别需求信号强度
+
+# 高价值信号词（付费意愿强）
+high_value_keywords:
+  - "would pay"
+  - "willing to pay"
+  - "need this"
+  - "take my money"
+  - "shut up and take my money"
+  - "subscription"
+  - "monthly"
+  - "price"
+  - "cost"
+  - "worth"
+
+# 痛点信号词
+pain_point_keywords:
+  - "frustrated"
+  - "hate"
+  - "annoying"
+  - "painful"
+  - "struggle"
+  - "problem"
+  - "issue"
+  - "broken"
+  - "doesn't work"
+  - "too expensive"
+  - "too slow"
+  - "too complicated"
+
+# 需求信号词
+demand_keywords:
+  - "I wish"
+  - "I need"
+  - "looking for"
+  - "searching for"
+  - "any alternative"
+  - "recommendation"
+  - "suggestion"
+  - "is there a tool"
+  - "does anyone know"
+
+# 竞品替代信号
+alternative_keywords:
+  - "alternative to"
+  - "switching from"
+  - "canceling"
+  - "leaving"
+  - "better than"
+  - "vs"
+  - "comparison"
+
+# 分类关键词映射
+category_keywords:
+  AI 写作:
+    - "writing"
+    - "copy"
+    - "content"
+    - "blog"
+    - "article"
+    - "email"
+    - "Jasper"
+    - "Copy.ai"
+  
+  AI 图像:
+    - "image"
+    - "picture"
+    - "design"
+    - "logo"
+    - "Midjourney"
+    - "DALL-E"
+    - "Stable Diffusion"
+  
+  AI 视频:
+    - "video"
+    - "animation"
+    - "Runway"
+    - "Pika"
+    - "Sora"
+  
+  AI 语音:
+    - "voice"
+    - "speech"
+    - "audio"
+    - "transcribe"
+    - "whisper"
+    - "podcast"
+  
+  生产力工具:
+    - "productivity"
+    - "automation"
+    - "workflow"
+    - "Notion"
+    - "template"
+  
+  SaaS:
+    - "SaaS"
+    - "software"
+    - "platform"
+    - "tool"
+    - "app"
+  
+  营销工具:
+    - "marketing"
+    - "SEO"
+    - "social media"
+    - "ads"
+    - "campaign"
+  
+  数据分析:
+    - "analytics"
+    - "data"
+    - "dashboard"
+    - "report"
+    - "insight"

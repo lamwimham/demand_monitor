@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>需求监控系统 Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #1a202c;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #718096;
+            font-size: 14px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .filters {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .filter-group label {
+            font-size: 12px;
+            color: #718096;
+            font-weight: 500;
+        }
+        
+        select, input {
+            padding: 8px 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: white;
+        }
+        
+        button {
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #5568d3;
+        }
+        
+        .signals-list {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .signal-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            transition: box-shadow 0.2s;
+        }
+        
+        .signal-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .signal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .signal-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a202c;
+            flex: 1;
+        }
+        
+        .signal-score {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+            margin-left: 12px;
+        }
+        
+        .score-high {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .score-medium {
+            background: #feebc8;
+            color: #c05621;
+        }
+        
+        .score-low {
+            background: #c6f6d5;
+            color: #276749;
+        }
+        
+        .signal-meta {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 13px;
+            color: #718096;
+        }
+        
+        .signal-content {
+            color: #4a5568;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .keywords {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .keyword-tag {
+            background: #edf2f7;
+            color: #4a5568;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        
+        .signal-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: #667eea;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .signal-link:hover {
+            text-decoration: underline;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #718096;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #718096;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #667eea;
+            color: white;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .signal-header {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .signal-score {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 需求监控系统</h1>
+            <p class="subtitle">实时监控 AI/创业领域的需求信号</p>
+        </header>
+        
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalSignals">-</div>
+                <div class="stat-label">总信号数 (7 天)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="highScoreSignals">-</div>
+                <div class="stat-label">高分信号 (≥80)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="topCategory">-</div>
+                <div class="stat-label">热门分类</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="topSource">-</div>
+                <div class="stat-label">主要来源</div>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label>分类</label>
+                <select id="categoryFilter">
+                    <option value="">全部分类</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>最低分数</label>
+                <input type="number" id="minScore" value="0" min="0" max="100" style="width: 80px;">
+            </div>
+            <div class="filter-group">
+                <label>天数</label>
+                <select id="daysFilter">
+                    <option value="1">最近 1 天</option>
+                    <option value="7" selected>最近 7 天</option>
+                    <option value="30">最近 30 天</option>
+                </select>
+            </div>
+            <button onclick="loadSignals()">🔍 查询</button>
+            <button onclick="exportData()">📥 导出</button>
+        </div>
+        
+        <div class="signals-list">
+            <h2 style="margin-bottom: 16px; color: #1a202c;">需求信号</h2>
+            <div id="signalsContainer">
+                <div class="loading">加载中...</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = '/api';
+        
+        // 加载统计数据
+        async function loadStats() {
+            try {
+                const response = await fetch(`${API_BASE}/statistics?days=7`);
+                const stats = await response.json();
+                
+                document.getElementById('totalSignals').textContent = stats.total || 0;
+                document.getElementById('highScoreSignals').textContent = stats.high_score || 0;
+                
+                // 热门分类
+                const categories = stats.by_category || {};
+                const topCategory = Object.entries(categories).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('topCategory').textContent = topCategory ? topCategory[0] : '-';
+                
+                // 主要来源
+                const sources = stats.by_source || {};
+                const topSource = Object.entries(sources).sort((a, b) => b[1] - a[1])[0];
+                document.getElementById('topSource').textContent = topSource ? topSource[0].replace('rss_', '').replace('_', ' ') : '-';
+                
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+        
+        // 加载分类列表
+        async function loadCategories() {
+            try {
+                const response = await fetch(`${API_BASE}/categories`);
+                const categories = await response.json();
+                
+                const select = document.getElementById('categoryFilter');
+                categories.forEach(cat => {
+                    const option = document.createElement('option');
+                    option.value = cat.name;
+                    option.textContent = `${cat.name} (${cat.count})`;
+                    select.appendChild(option);
+                });
+            } catch (error) {
+                console.error('Failed to load categories:', error);
+            }
+        }
+        
+        // 加载信号列表
+        async function loadSignals() {
+            const container = document.getElementById('signalsContainer');
+            container.innerHTML = '<div class="loading">加载中...</div>';
+            
+            const category = document.getElementById('categoryFilter').value;
+            const minScore = document.getElementById('minScore').value;
+            const days = document.getElementById('daysFilter').value;
+            
+            let url = `${API_BASE}/signals?days=${days}&limit=100&min_score=${minScore}`;
+            if (category) {
+                url += `&category=${category}`;
+            }
+            
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.signals.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>暂无信号</h3>
+                            <p>调整筛选条件或运行数据采集</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = data.signals.map(signal => {
+                    const scoreClass = signal.signal_score >= 80 ? 'score-high' : 
+                                      signal.signal_score >= 60 ? 'score-medium' : 'score-low';
+                    const scoreEmoji = signal.signal_score >= 80 ? '🔥' : 
+                                      signal.signal_score >= 60 ? '⭐' : '📊';
+                    
+                    const keywords = signal.keywords || [];
+                    const keywordsHtml = typeof keywords === 'string' ? keywords : 
+                                        (keywords || []).slice(0, 5).map(k => 
+                                            `<span class="keyword-tag">${k}</span>`
+                                        ).join('');
+                    
+                    return `
+                        <div class="signal-card">
+                            <div class="signal-header">
+                                <div>
+                                    <span class="category-badge">${signal.category || '其他'}</span>
+                                    <div class="signal-title">${escapeHtml(signal.title || '')}</div>
+                                </div>
+                                <span class="signal-score ${scoreClass}">${scoreEmoji} ${signal.signal_score?.toFixed(1) || 0}</span>
+                            </div>
+                            
+                            <div class="signal-meta">
+                                <span class="meta-item">📍 ${formatSource(signal.source)}</span>
+                                <span class="meta-item">👤 ${escapeHtml(signal.author || 'unknown')}</span>
+                                <span class="meta-item">📅 ${formatDate(signal.created_at)}</span>
+                            </div>
+                            
+                            ${signal.content ? `<div class="signal-content">${escapeHtml(signal.content).substring(0, 300)}${signal.content.length > 300 ? '...' : ''}</div>` : ''}
+                            
+                            <div class="keywords">${keywordsHtml}</div>
+                            
+                            ${signal.url ? `<a href="${signal.url}" target="_blank" class="signal-link">查看详情 →</a>` : ''}
+                        </div>
+                    `;
+                }).join('');
+                
+            } catch (error) {
+                console.error('Failed to load signals:', error);
+                container.innerHTML = '<div class="empty-state">加载失败，请刷新重试</div>';
+            }
+        }
+        
+        // 导出数据
+        async function exportData() {
+            const days = document.getElementById('daysFilter').value;
+            try {
+                const response = await fetch(`${API_BASE}/export?format=json&days=${days}`);
+                const data = await response.json();
+                
+                const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `demand_signals_${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error('Failed to export:', error);
+                alert('导出失败');
+            }
+        }
+        
+        // 工具函数
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('zh-CN', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        function formatSource(source) {
+            return source.replace('rss_', '').replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
+        }
+        
+        // 初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadCategories();
+            loadSignals();
+        });
+    </script>
+</body>
+</html>

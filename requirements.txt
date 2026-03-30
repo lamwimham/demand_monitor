@@ -1,0 +1,40 @@
+﻿# 需求监控系统依赖
+
+# API 客户端
+praw==7.7.1          # Reddit API
+feedparser==6.0.10   # RSS 解析
+imaplib2==3.0.6      # Gmail IMAP
+
+# 数据处理
+pandas==2.1.4        # 数据处理
+numpy==1.26.3        # 数值计算
+fuzzywuzzy==0.18.0   # 字符串相似度（去重）
+python-Levenshtein==0.23.0  # Levenshtein 距离（加速 fuzzywuzzy）
+
+# 存储
+sqlite-utils==3.36   # SQLite 工具
+
+# Web 服务
+fastapi==0.109.0     # API 框架
+uvicorn==0.27.0      # ASGI 服务器
+jinja2==3.1.3        # 模板引擎
+
+# 通知
+requests==2.31.0     # HTTP 请求
+
+# 配置管理
+pyyaml==6.0.1        # YAML 解析
+python-dotenv==1.0.0 # 环境变量
+
+# 日志
+loguru==0.7.2        # 日志库
+
+# 定时任务
+apscheduler==3.10.4  # 定时调度
+
+# AI 处理（可选，本地 LLM）
+# ollama==0.1.6      # 本地 LLM 调用
+
+# 开发依赖
+pytest==7.4.4        # 测试
+black==23.12.1       # 代码格式化
